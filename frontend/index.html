@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document QA System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Document QA System</h1>
+            <p>Upload a document and ask questions about it</p>
+        </header>
+
+        <!-- Step 1: Upload Document -->
+        <div id="upload-section" class="section">
+            <h2>Step 1: Upload Document</h2>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden>
+                <div class="upload-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to upload or drag and drop</p>
+                    <p class="file-types">PDF, DOCX, or TXT (Max 50MB)</p>
+                </div>
+            </div>
+            
+            <div id="file-info" class="file-info hidden">
+                <div class="file-details">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                        <polyline points="13 2 13 9 20 9"></polyline>
+                    </svg>
+                    <div>
+                        <p id="file-name" class="file-name"></p>
+                        <p id="file-size" class="file-size"></p>
+                    </div>
+                </div>
+                <button id="remove-file" class="btn-remove">✕</button>
+            </div>
+
+            <button id="upload-btn" class="btn btn-primary" disabled>
+                Upload Document
+            </button>
+
+            <div id="upload-progress" class="progress-container hidden">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" class="progress-text">Uploading...</p>
+            </div>
+
+            <div id="upload-success" class="alert alert-success hidden">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Document uploaded successfully!</span>
+            </div>
+
+            <div id="upload-error" class="alert alert-error hidden">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+                <span id="error-message"></span>
+            </div>
+        </div>
+
+        <!-- Step 2: Ask Questions -->
+        <div id="qa-section" class="section hidden">
+            <h2>Step 2: Ask Questions</h2>
+            
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                    <div class="welcome-message">
+                        <p>👋 Your document is ready! Ask me anything about it.</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea 
+                        id="question-input" 
+                        class="chat-input" 
+                        placeholder="Ask a question about your document..."
+                        rows="1"
+                    ></textarea>
+                    <button id="send-btn" class="btn-send" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button id="new-document-btn" class="btn btn-secondary">
+                Upload New Document
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
